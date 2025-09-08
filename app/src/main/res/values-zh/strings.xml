@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Github客户端</string>
+    
+    <!-- 主屏幕 -->
+    <string name="home_title">GitHub客户端</string>
+    <string name="search_icon_description">搜索</string>
+    <string name="profile_icon_description">个人资料</string>
+    <string name="login_icon_description">登录</string>
+    <string name="no_trending_repositories">未找到热门仓库</string>
+    <string name="refresh">刷新</string>
+    
+    <!-- 搜索屏幕 -->
+    <string name="search_repositories_title">搜索仓库</string>
+    <string name="back_icon_description">返回</string>
+    <string name="search_hint">搜索仓库...</string>
+    <string name="clear_icon_description">清除</string>
+    <string name="language_all">全部</string>
+    <string name="language_kotlin">Kotlin</string>
+    <string name="language_java">Java</string>
+    <string name="language_python">Python</string>
+    <string name="language_javascript">JavaScript</string>
+    <string name="language_typescript">TypeScript</string>
+    <string name="search_initial_text">搜索GitHub仓库</string>
+    <string name="no_repositories_found">未找到仓库</string>
+    <string name="found_repositories_count">找到%d个仓库</string>
+    
+    <!-- 个人资料屏幕 -->
+    <string name="profile_title">个人资料</string>
+    <string name="switch_to_light_mode">切换到亮色模式</string>
+    <string name="switch_to_dark_mode">切换到暗色模式</string>
+    <string name="logout_dialog_title">确认登出</string>
+    <string name="logout_dialog_message">确定要退出您的GitHub账号吗？</string>
+    <string name="logout_button">登出</string>
+    <string name="cancel_button">取消</string>
+    <string name="repositories_title">仓库</string>
+    <string name="view_on_github">在GitHub上查看</string>
+    <string name="open_in_github">在GitHub中打开</string>
+    
+    <!-- 仓库详情屏幕 -->
+    <string name="new_issue">新建Issue</string>
+    <string name="create_issue_description">创建Issue</string>
+    <string name="repository_stats_title">仓库统计</string>
+    <string name="stars_label">星标</string>
+    <string name="forks_label">复刻</string>
+    <string name="issues_label">问题</string>
+    <string name="language_label">语言: </string>
+    <string name="language_not_specified">未指定</string>
+    <string name="topics_label">标签:</string>
+    <string name="open_in_browser">在浏览器中打开</string>
+    
+    <!-- 通用组件 -->
+    <string name="retry_button">重试</string>
+    <string name="retry">重试</string>
+    <string name="loading">加载中...</string>
+    <string name="error">错误</string>
+    
+    <!-- Language Selection -->
+    <string name="select_language">选择语言</string>
+    <string name="language_icon_description">切换语言</string>
+</resources>

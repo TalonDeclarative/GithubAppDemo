@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">GithubClient</string>
+    
+    <!-- Home Screen -->
+    <string name="home_title">GitHub Client</string>
+    <string name="search_icon_description">Search</string>
+    <string name="profile_icon_description">Profile</string>
+    <string name="login_icon_description">Login</string>
+    <string name="no_trending_repositories">No trending repositories found</string>
+    <string name="refresh">Refresh</string>
+    
+    <!-- Search Screen -->
+    <string name="search_repositories_title">Search Repositories</string>
+    <string name="back_icon_description">Back</string>
+    <string name="search_hint">Search repositories...</string>
+    <string name="clear_icon_description">Clear</string>
+    <string name="language_all">All</string>
+    <string name="language_kotlin">Kotlin</string>
+    <string name="language_java">Java</string>
+    <string name="language_python">Python</string>
+    <string name="language_javascript">JavaScript</string>
+    <string name="language_typescript">TypeScript</string>
+    <string name="search_initial_text">Search for GitHub repositories</string>
+    <string name="no_repositories_found">No repositories found</string>
+    <string name="found_repositories_count">Found %d repositories</string>
+    
+    <!-- Profile Screen -->
+    <string name="profile_title">Profile</string>
+    <string name="switch_to_light_mode">Switch to light mode</string>
+    <string name="switch_to_dark_mode">Switch to dark mode</string>
+    <string name="logout_dialog_title">Confirm Logout</string>
+    <string name="logout_dialog_message">Are you sure you want to logout from your GitHub account?</string>
+    <string name="logout_button">Logout</string>
+    <string name="cancel_button">Cancel</string>
+    <string name="repositories_title">Repositories</string>
+    <string name="view_on_github">View on GitHub</string>
+    <string name="open_in_github">Open in GitHub</string>
+    
+    <!-- Repository Details Screen -->
+    <string name="new_issue">New Issue</string>
+    <string name="create_issue_description">Create Issue</string>
+    <string name="repository_stats_title">Repository Stats</string>
+    <string name="stars_label">Stars</string>
+    <string name="forks_label">Forks</string>
+    <string name="issues_label">Issues</string>
+    <string name="language_label">Language: </string>
+    <string name="language_not_specified">Not specified</string>
+    <string name="topics_label">Topics:</string>
+    <string name="open_in_browser">Open in browser</string>
+    
+    <!-- Common Components -->
+    <string name="retry_button">Retry</string>
+    <string name="retry">Retry</string>
+    <string name="loading">Loading...</string>
+    <string name="error">Error</string>
+    
+    <!-- Language Selection -->
+    <string name="select_language">Select Language</string>
+    <string name="language_icon_description">Change language</string>
+</resources>

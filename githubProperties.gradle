@@ -1,0 +1,58 @@
+// 从local.properties获取GitHub OAuth配置的Gradle脚本
+// 此脚本定义了从local.properties文件读取GITHUB_CLIENT_ID和GITHUB_CLIENT_SECRET的方法
+// 并提供了验证机制确保这些值存在
+
+// 创建一个全局变量来存储GitHub认证配置，确保在所有作用域可见
+extensions.extraProperties.set("githubConfig", [:])
+
+// 读取local.properties文件并加载GitHub认证配置
+def loadGithubCredentials() {
+    println '\n[GitHub配置] 开始加载GitHub OAuth配置...'
+    
+    // 获取local.properties文件路径
+    def localPropertiesFile = rootProject.file('local.properties')
+    
+    // 检查local.properties文件是否存在
+    if (localPropertiesFile.exists()) {
+        println '[GitHub配置] 找到local.properties文件'
+        
+        // 创建Properties对象并加载文件内容
+        def properties = new Properties()
+        properties.load(new FileInputStream(localPropertiesFile))
+        
+        // 从properties中读取GITHUB_CLIENT_ID、GITHUB_CLIENT_SECRET和GITHUB_CALLBACK_URL
+        def clientId = properties.getProperty('github.clientId', '')
+        def clientSecret = properties.getProperty('github.clientSecret', '')
+        def callbackUrl = properties.getProperty('github.callbackUrl', '')
+        
+        // 验证配置是否存在
+        if (clientId.isEmpty() || clientSecret.isEmpty() || callbackUrl.isEmpty()) {
+            throw new GradleException('''\n错误: GitHub OAuth配置不完整!\n请在local.properties文件中添加以下配置:\ngithub.clientId=your_client_id\ngithub.clientSecret=your_client_secret\ngithub.callbackUrl=your_callback_url\n这三个配置是必需的，无法使用默认值!\n''')
+        } else {
+            // 存储配置到全局变量
+            extensions.extraProperties.get("githubConfig").clientId = clientId
+            extensions.extraProperties.get("githubConfig").clientSecret = clientSecret
+            extensions.extraProperties.get("githubConfig").callbackUrl = callbackUrl
+            
+            // 同时设置回rootProject的extra属性，确保在所有地方可见
+            rootProject.ext.githubConfig = extensions.extraProperties.get("githubConfig")
+            
+            println '[GitHub配置] 成功加载并存储GitHub OAuth配置!'
+        }
+    } else {
+        throw new GradleException('''\n错误: local.properties文件不存在!\n请创建local.properties文件并添加以下配置:\ngithub.clientId=your_client_id\ngithub.clientSecret=your_client_secret\n这两个配置是必需的，无法使用默认值!\n''')
+    }
+}
+
+// 立即加载配置
+loadGithubCredentials()
+
+// 同时在项目评估前再次确保配置已加载
+project.beforeEvaluate {
+    if (!extensions.extraProperties.get("githubConfig").clientId 
+    || !extensions.extraProperties.get("githubConfig").clientSecret
+    || !extensions.extraProperties.get("githubConfig").callbackUrl) {
+        println '[GitHub配置] 配置可能未正确加载，尝试重新加载...'
+        loadGithubCredentials()
+    }
+}
